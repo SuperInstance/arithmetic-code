@@ -34,13 +34,9 @@ impl FrequencyModel {
 
     /// Get the cumulative range [lo, hi) for symbol `s`, normalized to [0, 1).
     pub fn range_for(&self, s: usize) -> (f64, f64) {
-        let mut cum = 0u64;
-        for i in 0..s {
-            cum += self.freq[i];
-        }
-        let lo = cum as f64 / self.total as f64;
-        let hi = (cum + self.freq[s]) as f64 / self.total as f64;
-        (lo, hi)
+        let (lo, hi) = self.counts_for(s);
+        let total = self.total as f64;
+        (lo as f64 / total, hi as f64 / total)
     }
 
     /// Find which symbol corresponds to a value in [0, 1).
