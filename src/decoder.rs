@@ -20,10 +20,9 @@ impl ArithmeticDecoder {
         }
 
         // Extract bit stream
-        let bitstream: Vec<u8> = data[2..].iter()
-            .flat_map(|&byte| {
-                (0..8).rev().map(move |i| (byte >> i) & 1)
-            })
+        let bitstream: Vec<u8> = data[2..]
+            .iter()
+            .flat_map(|&byte| (0..8).rev().map(move |i| (byte >> i) & 1))
             .collect();
 
         let precision_bits: u32 = 30;
