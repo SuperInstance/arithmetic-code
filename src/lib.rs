@@ -1,7 +1,7 @@
 //! # arithmetic-code
 //!
-//! Arithmetic coding with adaptive frequency models, range encoding, and
-//! binary arithmetic coding — pure Rust, no dependencies.
+//! Arithmetic coding with a frequency model you train yourself, a small
+//! interval type, and a bit packer for booleans — pure Rust, no dependencies.
 
 pub mod binary;
 pub mod decoder;
@@ -10,7 +10,7 @@ pub mod model;
 pub mod range;
 
 pub use binary::BinaryArithmeticCoder;
-pub use decoder::ArithmeticDecoder;
+pub use decoder::{ArithmeticDecoder, DecodeError};
 pub use encoder::ArithmeticEncoder;
 pub use model::FrequencyModel;
 pub use range::Range;

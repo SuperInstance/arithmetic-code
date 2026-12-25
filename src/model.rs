@@ -10,7 +10,7 @@ pub struct FrequencyModel {
 }
 
 impl FrequencyModel {
-    /// Create a new model with `n` symbols, all starting at count 0.
+    /// Create a new model with `n` symbols, all starting at count 1.
     pub fn new(n: usize) -> Self {
         Self {
             freq: vec![1; n], // Start with count 1 for each (Laplace smoothing)
@@ -49,6 +49,24 @@ impl FrequencyModel {
         for (i, &f) in self.freq.iter().enumerate() {
             cum += f;
             if (cum as f64 / self.total as f64) > value {
+                return i;
+            }
+        }
+        self.freq.len() - 1
+    }
+
+    /// Cumulative counts [lo, hi) for symbol `s`, out of `total`.
+    pub(crate) fn counts_for(&self, s: usize) -> (u64, u64) {
+        let lo: u64 = self.freq[..s].iter().sum();
+        (lo, lo + self.freq[s])
+    }
+
+    /// The symbol whose cumulative counts contain `count`.
+    pub(crate) fn symbol_for_count(&self, count: u64) -> usize {
+        let mut cum = 0u64;
+        for (i, &f) in self.freq.iter().enumerate() {
+            cum += f;
+            if cum > count {
                 return i;
             }
         }
