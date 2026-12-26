@@ -1,19 +1,19 @@
 //! # arithmetic-code
 //!
-//! Arithmetic coding with adaptive frequency models, range encoding, and
-//! binary arithmetic coding — pure Rust, no dependencies.
+//! Arithmetic coding with a frequency model you train yourself, a small
+//! interval type, and a bit packer for booleans — pure Rust, no dependencies.
 
-pub mod encoder;
+pub mod binary;
 pub mod decoder;
+pub mod encoder;
 pub mod model;
 pub mod range;
-pub mod binary;
 
+pub use binary::BinaryArithmeticCoder;
+pub use decoder::{ArithmeticDecoder, DecodeError};
 pub use encoder::ArithmeticEncoder;
-pub use decoder::ArithmeticDecoder;
 pub use model::FrequencyModel;
 pub use range::Range;
-pub use binary::BinaryArithmeticCoder;
 
 #[cfg(test)]
 mod tests {
@@ -22,7 +22,10 @@ mod tests {
     #[test]
     fn test_basic_encode_decode() {
         let mut model = FrequencyModel::new(4);
-        model.update(0); model.update(1); model.update(2); model.update(3);
+        model.update(0);
+        model.update(1);
+        model.update(2);
+        model.update(3);
 
         let msg = vec![0, 1, 2, 3];
         let encoded = ArithmeticEncoder::encode(&msg, &model);
@@ -57,9 +60,15 @@ mod tests {
     #[test]
     fn test_biased_distribution() {
         let mut model = FrequencyModel::new(3);
-        for _ in 0..90 { model.update(0); }
-        for _ in 0..5 { model.update(1); }
-        for _ in 0..5 { model.update(2); }
+        for _ in 0..90 {
+            model.update(0);
+        }
+        for _ in 0..5 {
+            model.update(1);
+        }
+        for _ in 0..5 {
+            model.update(2);
+        }
 
         let msg = vec![0, 0, 0, 0, 0, 0, 0, 0, 0, 1];
         let encoded = ArithmeticEncoder::encode(&msg, &model);
@@ -149,7 +158,9 @@ mod tests {
     #[test]
     fn test_model_symbol_from_range() {
         let mut model = FrequencyModel::new(4);
-        for i in 0..4 { model.update(i); }
+        for i in 0..4 {
+            model.update(i);
+        }
 
         // With uniform model, value 0.5 should map to symbol 2
         let sym = model.symbol_for_value(0.5);
