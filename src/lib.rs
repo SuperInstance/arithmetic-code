@@ -3,6 +3,7 @@
 //! Arithmetic coding with a frequency model you train yourself, a small
 //! interval type, and a bit packer for booleans — pure Rust, no dependencies.
 
+#![forbid(unsafe_code)]
 pub mod binary;
 pub mod decoder;
 pub mod encoder;

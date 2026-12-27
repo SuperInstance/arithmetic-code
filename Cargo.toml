@@ -1,6 +1,6 @@
 [package]
 name = "arithmetic-code"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 description = "Arithmetic coding with a trainable frequency model and checked decoding, pure Rust"
 license = "MIT"
